@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart | NeonTech Gaming Store</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #050510;
+      color: #e6f1ff;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(90deg, #0a0f1c, #111827);
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #00b4ff;
+      border-bottom: 2px solid #00b4ff;
+      font-size: 1.2em;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .logo {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    #theme-toggle {
+      background: none;
+      border: none;
+      color: #00b4ff;
+      font-size: 1.4em;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    #theme-toggle:hover { transform: rotate(20deg); }
+
+    /* ===== CART WRAPPER ===== */
+    .cart-wrapper {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cart-items {
+      flex: 2;
+      background: #111122;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.08);
+    }
+
+    .cart-items h2 {
+      color: #00b4ff;
+      border-bottom: 2px solid #00b4ff;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #151529;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 10px rgba(0,255,255,0.1);
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h3 {
+      margin: 0;
+      font-size: 1.1em;
+      color: #00b4ff;
+    }
+
+    .cart-item-info p {
+      margin: 4px 0;
+      font-size: 0.9em;
+      color: #a6b4c9;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 25px;
+      height: 25px;
+      background: #00b4ff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover {
+      background: #0077ff;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #ff4d4d;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.3s;
+      font-size: 1.2em;
+    }
+    .remove-btn:hover { color: #ff0000; }
+
+    /* ===== SUMMARY ===== */
+    .cart-summary {
+      flex: 1;
+      background: #111122;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.08);
+      height: fit-content;
+    }
+
+    .cart-summary h2 {
+      color: #00b4ff;
+      border-bottom: 2px solid #00b4ff;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 1em;
+    }
+
+    .summary-total {
+      border-top: 1px solid #222;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 1.2em;
+      color: #00b4ff;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(90deg, #00b4ff, #0077ff);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+      transition: 0.3s;
+    }
+    .checkout-btn:hover {
+      background: linear-gradient(90deg, #0090cc, #005fcc);
+      box-shadow: 0 0 25px rgba(0,255,255,0.6);
+    }
+
+    /* ===== LIGHT MODE ===== */
+    body.dark-mode {
+      background: #fafafa;
+      color: #111;
+    }
+    body.dark-mode header {
+      background: #fff;
+      color: #0077cc;
+      border-bottom: 2px solid #0077cc;
+    }
+    body.dark-mode .cart-items,
+    body.dark-mode .cart-summary {
+      background: #fff;
+      color: #111;
+      box-shadow: 0 0 15px #ddd;
+    }
+    body.dark-mode .cart-item {
+      background: #f5f5f5;
+      box-shadow: 0 0 10px #ccc;
+    }
+    body.dark-mode .checkout-btn {
+      background: #0077cc;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 900px) {
+      .cart-wrapper {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🛒 NeonTech Gaming Cart</div>
+    <button id="theme-toggle">🌙</button>
+  </header>
+
+  <div class="cart-wrapper">
+    <div class="cart-items">
+      <h2>Your Shopping Cart</h2>
+      <div id="cart-container"></div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-line"><span>Subtotal:</span> ₹<span id="subtotal">0</span></div>
+      <div class="summary-line"><span>Shipping:</span> ₹<span id="shipping">0</span></div>
+      <div class="summary-total">Total: ₹<span id="total">0</span></div>
+      <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    // === DARK MODE ===
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("theme") || "light";
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const dark = document.body.classList.toggle("dark-mode");
+      themeToggle.textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    });
+
+    // === CART LOGIC ===
+    let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    const cartContainer = document.getElementById("cart-container");
+    const subtotalEl = document.getElementById("subtotal");
+    const shippingEl = document.getElementById("shipping");
+    const totalEl = document.getElementById("total");
+
+    function renderCart() {
+      cartContainer.innerHTML = "";
+      let subtotal = 0;
+      if (cartItems.length === 0) {
+        cartContainer.innerHTML = `<p style="text-align:center;color:#888;">Your cart is empty 🛍️</p>`;
+      }
+
+      cartItems.forEach((item, index) => {
+        subtotal += item.price * item.qty;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h3>${item.name}</h3>
+            <p>₹${item.price.toLocaleString()}</p>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">✕</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+
+      const shipping = subtotal > 0 ? 99 : 0;
+      subtotalEl.textContent = subtotal.toLocaleString();
+      shippingEl.textContent = shipping.toLocaleString();
+      totalEl.textContent = (subtotal + shipping).toLocaleString();
+    }
+
+    function updateQty(index, delta) {
+      cartItems[index].qty += delta;
+      if (cartItems[index].qty <= 0) cartItems.splice(index, 1);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cartItems.splice(index, 1);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      renderCart();
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      window.location.href = "checkout.html";
+    });
+
+    renderCart();
+  </script>
+  
+<script src="float-window.js"></script>
+</body>
+</html>
